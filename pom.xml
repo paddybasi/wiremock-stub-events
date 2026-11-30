@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.paddybasi</groupId>
+  <artifactId>wiremock-stub-events</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>wiremock-stub-events</name>
+  <description>WireMock extension that pushes stub mapping change events (created/edited/removed/reset) over a WebSocket, so external tools can react instantly instead of polling the admin API.</description>
+  <url>https://github.com/paddybasi/wiremock-stub-events</url>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>paddybasi</id>
+      <url>https://github.com/paddybasi</url>
+    </developer>
+  </developers>
+
+  <scm>
+    <url>https://github.com/paddybasi/wiremock-stub-events</url>
+    <connection>scm:git:https://github.com/paddybasi/wiremock-stub-events.git</connection>
+    <developerConnection>scm:git:https://github.com/paddybasi/wiremock-stub-events.git</developerConnection>
+  </scm>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <wiremock.version>3.13.1</wiremock.version>
+  </properties>
+
+  <dependencies>
+    <!-- Supplied by WireMock's own runtime classpath; not bundled into our jar. -->
+    <dependency>
+      <groupId>org.wiremock</groupId>
+      <artifactId>wiremock-standalone</artifactId>
+      <version>${wiremock.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- Not on WireMock's classpath, so this one IS bundled (shaded) into our jar. -->
+    <dependency>
+      <groupId>org.java-websocket</groupId>
+      <artifactId>Java-WebSocket</artifactId>
+      <version>1.6.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>wiremock-stub-events</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.6.2</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
